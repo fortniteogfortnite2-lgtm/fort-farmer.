@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151b">
+<title>FORT FARMER · Pirate Edition</title>
+<style>
+:root{--bg:#0d1218;--panel:#171f28;--panel2:#202b36;--gold:#e8b84c;--muted:#9ba9b7;--text:#f4f6f8;--green:#73d6a0;--red:#f08070}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#243342 0,#0d1218 48%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(22px + env(safe-area-inset-bottom))}
+header{padding:22px 4px 16px;text-align:center}header .skull{font-size:35px}h1{font-size:25px;letter-spacing:1.5px;margin:6px 0;color:var(--gold)}.sub{color:var(--muted);font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:5px 0 14px}nav button{white-space:nowrap;flex:1}
+button,.btn{border:1px solid #354555;background:var(--panel2);color:var(--text);border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px}
+button.primary{background:linear-gradient(135deg,#f1c766,#b77c22);border:0;color:#17130a}button:active{transform:scale(.98)}
+.tab{display:none}.tab.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(145deg,#1b2631,#141c24);border:1px solid #2d3b49;border-radius:17px;padding:15px;margin-bottom:11px;box-shadow:0 8px 22px #0003}
+.stat{font-size:27px;font-weight:800;color:var(--gold);margin-top:5px}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+h2{font-size:17px;margin:0 0 12px;color:#f5d58a}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.wide{width:100%}.muted{color:var(--muted)}.small{font-size:12px}
+input,select{width:100%;background:#0e151c;color:white;border:1px solid #354555;border-radius:10px;padding:12px;font-size:15px;margin:5px 0 10px}
+.map{position:relative;min-height:330px;border-radius:15px;overflow:hidden;border:1px solid #52616c;background-color:#172c35;background-image:linear-gradient(30deg,transparent 48%,#ffffff0b 49%,#ffffff0b 51%,transparent 52%),linear-gradient(120deg,transparent 48%,#ffffff0b 49%,#ffffff0b 51%,transparent 52%),radial-gradient(ellipse at 30% 30%,#47745b 0 10%,transparent 11%),radial-gradient(ellipse at 70% 70%,#47745b 0 13%,transparent 14%),radial-gradient(ellipse at 50% 45%,#294d5c,#14232d 70%);background-size:45px 45px,45px 45px,100% 100%,100% 100%,100% 100%;touch-action:manipulation}
+.map:before{content:"TREASURE WATERS  •  TAP TO PLACE MARKERS";position:absolute;top:12px;left:12px;font-size:9px;letter-spacing:1px;color:#d4dfd9;background:#071117aa;padding:7px;border-radius:7px}
+.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:35px;height:35px;display:grid;place-items:center;background:#111c;color:#fff;border:2px solid var(--gold);font-size:17px;box-shadow:0 2px 8px #0008;z-index:2}
+.pin.cannon{border-color:#9bb8d1}.pin.token{border-color:#e8b84c}.maphint{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;font-size:11px;color:#dce7e3;background:#071117bb;border-radius:8px;padding:7px}
+.marker-list{display:flex;flex-direction:column;gap:7px}.marker-item{display:flex;align-items:center;gap:9px;background:#111a22;border-radius:10px;padding:10px}.marker-item span:nth-child(2){flex:1}
+hr{border:0;border-top:1px solid #2e3b47;margin:13px 0}.notice{font-size:12px;line-height:1.45;color:#c2ced8;background:#101a22;border-left:3px solid var(--gold);padding:10px;border-radius:7px}
+#history{max-height:230px;overflow:auto}.history-item{padding:9px 0;border-bottom:1px solid #2a3743;font-size:13px}
+footer{text-align:center;color:#71808d;font-size:10px;padding:16px}
+</style>
+</head>
+<body>
+<header><div class="skull">🏴‍☠️</div><h1>FORT FARMER</h1><div class="sub">PIRATE EDITION · IPHONE COMPANION</div></header>
+<nav>
+<button class="primary" data-tab="home">Dashboard</button><button data-tab="maptab">Chest Map</button><button data-tab="route">Route</button><button data-tab="historytab">History</button>
+</nav>
+<section id="home" class="tab active">
+<div class="grid">
+<div class="card"><div class="label">Chests opened</div><div class="stat" id="chests">0</div></div>
+<div class="card"><div class="label">Tokens found</div><div class="stat" id="tokens">0</div></div>
+<div class="card"><div class="label">Sessions</div><div class="stat" id="sessions">0</div></div>
+<div class="card"><div class="label">Token drop rate</div><div class="stat" id="rate">0%</div></div>
+</div>
+<div class="card"><h2>⚓ Current session</h2><div id="sessionStatus" class="muted small">No active session</div><hr><div class="row"><button class="primary" id="startBtn">Start session</button><button id="endBtn">End session</button></div><div class="row" style="margin-top:9px"><button id="chestBtn">＋ Chest opened</button><button id="tokenBtn">＋ Token found</button></div></div>
+<div class="notice">This is a manual companion tracker. It does not connect to Fortnite, detect chests automatically, or show live ESP markers. Your stats and saved pins stay in this browser on this device.</div>
+</section>
+<section id="maptab" class="tab">
+<div class="card"><h2>🗺️ Your chest map</h2><p class="small muted">Tap anywhere on the board to add a marker at that spot. This is your own saved map, not Fortnite's live island map.</p>
+<label class="small muted" for="kind">Marker type</label><select id="kind"><option value="chest">🟡 Chest</option><option value="cannon">⚓ Pirate Cannon</option><option value="token">✨ Token found</option></select>
+<div id="map" class="map"><div class="maphint">Tap the map to place the selected marker</div></div>
+</div>
+<div class="card"><h2>📍 Saved locations</h2><div id="markers" class="marker-list muted small">No markers yet. Add one on the map.</div><button id="clearMarkers" style="margin-top:10px">Clear all markers</button></div>
+</section>
+<section id="route" class="tab">
+<div class="card"><h2>🧭 Route planner</h2><p class="small muted">Choose saved chest markers to build a simple visit order. The app cannot navigate your Fortnite character.</p><div id="routeList" class="marker-list muted small">Add chest markers first.</div><button class="primary wide" id="makeRoute" style="margin-top:12px">Build chest route</button><div id="routeResult" class="small" style="margin-top:12px"></div></div>
+</section>
+<section id="historytab" class="tab">
+<div class="card"><h2>📜 Session history</h2><div id="history" class="muted small">No sessions recorded yet.</div><button id="resetStats" style="margin-top:12px">Reset counters and history</button></div>
+</section>
+<footer>FORT FARMER · Keep your treasure notes safe</footer>
+<script>
+const KEY='fortFarmerPirateV1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"chests":0,"tokens":0,"sessions":[],"markers":[],"active":null,"route":[]}');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function render(){
+$('chests').textContent=data.chests;$('tokens').textContent=data.tokens;$('sessions').textContent=data.sessions.length;
+$('rate').textContent=data.chests?Math.round(data.tokens/data.chests*100)+'%':'0%';
+$('sessionStatus').textContent=data.active?'Session running · started '+new Date(data.active).toLocaleTimeString():'No active session';
+$('startBtn').disabled=!!data.active;$('endBtn').disabled=!data.active;
+$('markers').innerHTML=data.markers.length?data.markers.map((m,i)=>`<div class="marker-item"><span>${icon(m.kind)}</span><span>${name(m.kind)} #${i+1}</span><button data-delete="${i}" style="padding:7px 10px">Delete</button></div>`).join(''):'No markers yet. Add one on the map.';
+$('history').innerHTML=data.sessions.length?[...data.sessions].reverse().map(s=>`<div class="history-item">🏴‍☠️ ${new Date(s.start).toLocaleString()}<br>${s.chests} chests · ${s.tokens} tokens · ${s.duration}</div>`).join(''):'No sessions recorded yet.';
+$('routeList').innerHTML=data.markers.filter(m=>m.kind==='chest').length?data.markers.filter(m=>m.kind==='chest').map((m,i)=>`<div class="marker-item"><span>🟡</span><span>Chest marker ${i+1}</span></div>`).join(''):'Add chest markers first.';
+drawMap();
+}
+function icon(k){return k==='cannon'?'⚓':k==='token'?'✨':'🟡'}function name(k){return k==='cannon'?'Cannon':k==='token'?'Token':'Chest'}
+function drawMap(){const map=$('map');map.querySelectorAll('.pin').forEach(x=>x.remove());data.markers.forEach((m,i)=>{let p=document.createElement('div');p.className='pin '+m.kind;p.textContent=icon(m.kind);p.style.left=m.x*100+'%';p.style.top=m.y*100+'%';p.title=name(m.kind)+' '+(i+1);map.appendChild(p)})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('primary'));b.classList.add('primary');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$(b.dataset.tab).classList.add('active')}));
+$('map').addEventListener('click',e=>{if(e.target.closest('.pin'))return;let r=e.currentTarget.getBoundingClientRect();data.markers.push({kind:$('kind').value,x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});save()});
+$('markers').addEventListener('click',e=>{let i=e.target.dataset.delete;if(i!==undefined){data.markers.splice(+i,1);save()}});
+$('startBtn').onclick=()=>{if(!data.active)data.active=new Date().toISOString();save()};
+$('endBtn').onclick=()=>{if(!data.active)return;let start=new Date(data.active),end=new Date(),ms=end-start;data.sessions.push({start:data.active,chests:sessionChests,tokens:sessionTokens,duration:Math.floor(ms/60000)+' min'});data.active=null;sessionChests=0;sessionTokens=0;save()};
+let sessionChests=0,sessionTokens=0;
+$('chestBtn').onclick=()=>{data.chests++;sessionChests++;save()};
+$('tokenBtn').onclick=()=>{data.tokens++;sessionTokens++;save()};
+$('clearMarkers').onclick=()=>{if(confirm('Delete all saved map markers?')){data.markers=[];save()}};
+$('makeRoute').onclick=()=>{let ch=data.markers.filter(m=>m.kind==='chest');if(!ch.length){$('routeResult').textContent='Add chest markers first.';return}let order=ch.map((m,i)=>'Stop '+(i+1)+' · Chest marker').join(' → ');$('routeResult').textContent='Suggested saved-marker order: '+order};
+$('resetStats').onclick=()=>{if(confirm('Reset all counters, sessions and markers?')){data={chests:0,tokens:0,sessions:[],markers:[],active:null,route:[]};sessionChests=0;sessionTokens=0;save()}};
+render();
+</script>
+</body></html>
